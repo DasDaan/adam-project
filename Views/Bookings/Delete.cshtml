@@ -1,0 +1,69 @@
+@model adam_project.Models.Booking
+@{
+    ViewData["Title"] = "Delete Booking";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-hero-title">Delete <span class="gradient-text">Booking</span></h1>
+        <p class="page-hero-subtitle">Are you sure you want to cancel this reservation?</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card glass-card-danger">
+                    <div class="glass-card-header">
+                        <h3><i class="fas fa-exclamation-triangle me-2"></i>Confirm Cancellation</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        <div class="booking-detail-grid">
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-user"></i></div>
+                                <div>
+                                    <span class="detail-label">Guest</span>
+                                    <span class="detail-value">@Model.GuestName</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-bed"></i></div>
+                                <div>
+                                    <span class="detail-label">Room</span>
+                                    <span class="detail-value">@Model.Room?.Name</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-calendar"></i></div>
+                                <div>
+                                    <span class="detail-label">Stay</span>
+                                    <span class="detail-value">@Model.CheckInDate.ToString("dd MMM yyyy") — @Model.CheckOutDate.ToString("dd MMM yyyy")</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-euro-sign"></i></div>
+                                <div>
+                                    <span class="detail-label">Total</span>
+                                    <span class="detail-value">€@Model.TotalPrice.ToString("N2")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form asp-action="Delete" class="mt-4">
+                            <input type="hidden" asp-for="Id" />
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash me-1"></i> Delete Booking
+                                </button>
+                                <a asp-action="Index" class="btn btn-glass ms-2">
+                                    <i class="fas fa-arrow-left me-1"></i> Back to List
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

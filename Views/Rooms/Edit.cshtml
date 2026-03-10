@@ -1,0 +1,95 @@
+@model adam_project.Models.Room
+@{
+    ViewData["Title"] = "Edit Room";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-hero-title">Edit <span class="gradient-text">Room</span></h1>
+        <p class="page-hero-subtitle">Update room details</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="glass-card-header">
+                        <h3><i class="fas fa-edit me-2"></i>Edit: @Model.Name</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        <form asp-action="Edit">
+                            <div asp-validation-summary="ModelOnly" class="validation-summary"></div>
+                            <input type="hidden" asp-for="Id" />
+
+                            <div class="form-floating-group mb-3">
+                                <label asp-for="Name" class="form-label"></label>
+                                <input asp-for="Name" class="form-control glass-input" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating-group mb-3">
+                                <label asp-for="Description" class="form-label"></label>
+                                <textarea asp-for="Description" class="form-control glass-input" rows="3"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-floating-group">
+                                        <label asp-for="RoomType" class="form-label"></label>
+                                        <select asp-for="RoomType" asp-items="Html.GetEnumSelectList<adam_project.Models.RoomType>()" class="form-select glass-input"></select>
+                                        <span asp-validation-for="RoomType" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-floating-group">
+                                        <label asp-for="PricePerNight" class="form-label"></label>
+                                        <input asp-for="PricePerNight" class="form-control glass-input" />
+                                        <span asp-validation-for="PricePerNight" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-floating-group">
+                                        <label asp-for="MaxGuests" class="form-label"></label>
+                                        <input asp-for="MaxGuests" class="form-control glass-input" />
+                                        <span asp-validation-for="MaxGuests" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-floating-group">
+                                        <label asp-for="ImageUrl" class="form-label"></label>
+                                        <input asp-for="ImageUrl" class="form-control glass-input" />
+                                        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-check glass-check mb-4">
+                                <input asp-for="IsAvailable" class="form-check-input" />
+                                <label asp-for="IsAvailable" class="form-check-label"></label>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-luxury">
+                                    <i class="fas fa-save me-1"></i> Save Changes
+                                </button>
+                                <a asp-action="Index" class="btn btn-glass ms-2">
+                                    <i class="fas fa-arrow-left me-1"></i> Back to List
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

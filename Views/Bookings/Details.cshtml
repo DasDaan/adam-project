@@ -1,0 +1,103 @@
+@model adam_project.Models.Booking
+@{
+    ViewData["Title"] = "Booking Details";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-hero-title">Booking <span class="gradient-text">Details</span></h1>
+        <p class="page-hero-subtitle">Reservation #@Model.Id</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="glass-card-body">
+                        <div class="booking-detail-header">
+                            <div class="booking-id">
+                                <span class="booking-id-label">Booking</span>
+                                <span class="booking-id-number">#@Model.Id</span>
+                            </div>
+                            <div class="booking-date">
+                                <i class="fas fa-clock me-1"></i> Booked on @Model.BookingDate.ToString("dd MMM yyyy, HH:mm")
+                            </div>
+                        </div>
+
+                        <div class="booking-detail-grid">
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-user"></i></div>
+                                <div>
+                                    <span class="detail-label">Guest Name</span>
+                                    <span class="detail-value">@Model.GuestName</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-envelope"></i></div>
+                                <div>
+                                    <span class="detail-label">Email</span>
+                                    <span class="detail-value">@Model.GuestEmail</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-bed"></i></div>
+                                <div>
+                                    <span class="detail-label">Room</span>
+                                    <span class="detail-value">@Model.Room?.Name</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-users"></i></div>
+                                <div>
+                                    <span class="detail-label">Number of Guests</span>
+                                    <span class="detail-value">@Model.NumberOfGuests</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-sign-in-alt"></i></div>
+                                <div>
+                                    <span class="detail-label">Check-In</span>
+                                    <span class="detail-value">@Model.CheckInDate.ToString("dd MMM yyyy")</span>
+                                </div>
+                            </div>
+                            <div class="detail-group">
+                                <div class="detail-icon"><i class="fas fa-sign-out-alt"></i></div>
+                                <div>
+                                    <span class="detail-label">Check-Out</span>
+                                    <span class="detail-value">@Model.CheckOutDate.ToString("dd MMM yyyy")</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.Notes))
+                        {
+                            <div class="booking-notes">
+                                <h5><i class="fas fa-sticky-note me-2"></i>Notes</h5>
+                                <p>@Model.Notes</p>
+                            </div>
+                        }
+
+                        <div class="booking-total">
+                            <span class="total-label">Total Price</span>
+                            <span class="total-value">€@Model.TotalPrice.ToString("N2")</span>
+                        </div>
+
+                        <div class="detail-actions mt-4">
+                            <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-luxury">
+                                <i class="fas fa-edit me-1"></i> Edit
+                            </a>
+                            <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger-outline ms-2">
+                                <i class="fas fa-trash me-1"></i> Delete
+                            </a>
+                            <a asp-action="Index" class="btn btn-glass ms-2">
+                                <i class="fas fa-arrow-left me-1"></i> Back to List
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

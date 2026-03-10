@@ -1,0 +1,66 @@
+@model adam_project.Models.Room
+@{
+    ViewData["Title"] = "Delete Room";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-hero-title">Delete <span class="gradient-text">Room</span></h1>
+        <p class="page-hero-subtitle">Are you sure you want to delete this room?</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card glass-card-danger">
+                    <div class="glass-card-header">
+                        <h3><i class="fas fa-exclamation-triangle me-2"></i>Confirm Deletion</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        @if (Model.Bookings != null && Model.Bookings.Any())
+                        {
+                            <div class="alert alert-warning">
+                                <i class="fas fa-exclamation-circle me-2"></i>
+                                <strong>Warning:</strong> This room has @Model.Bookings.Count active booking(s). 
+                                You must delete all bookings before you can delete this room.
+                            </div>
+                        }
+
+                        <div class="delete-room-info">
+                            <div class="delete-room-image">
+                                @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                                {
+                                    <img src="@Model.ImageUrl" alt="@Model.Name" />
+                                }
+                            </div>
+                            <div class="delete-room-details">
+                                <h4>@Model.Name</h4>
+                                <p>@Model.Description</p>
+                                <div class="delete-meta">
+                                    <span><i class="fas fa-tag me-1"></i> @Model.RoomType</span>
+                                    <span><i class="fas fa-euro-sign me-1"></i> €@Model.PricePerNight / night</span>
+                                    <span><i class="fas fa-users me-1"></i> Max @Model.MaxGuests guests</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form asp-action="Delete" class="mt-4">
+                            <input type="hidden" asp-for="Id" />
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-danger"
+                                        @(Model.Bookings != null && Model.Bookings.Any() ? "disabled" : "")>
+                                    <i class="fas fa-trash me-1"></i> Delete Room
+                                </button>
+                                <a asp-action="Index" class="btn btn-glass ms-2">
+                                    <i class="fas fa-arrow-left me-1"></i> Back to List
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

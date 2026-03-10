@@ -1,0 +1,97 @@
+@model adam_project.Models.Booking
+@{
+    ViewData["Title"] = "Edit Booking";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-hero-title">Edit <span class="gradient-text">Booking</span></h1>
+        <p class="page-hero-subtitle">Update reservation details</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="glass-card">
+                    <div class="glass-card-header">
+                        <h3><i class="fas fa-edit me-2"></i>Edit Booking for @Model.GuestName</h3>
+                    </div>
+                    <div class="glass-card-body">
+                        <form asp-action="Edit">
+                            <div asp-validation-summary="All" class="validation-summary"></div>
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="BookingDate" />
+
+                            <div class="form-floating-group mb-3">
+                                <label asp-for="RoomId" class="form-label"></label>
+                                <select asp-for="RoomId" asp-items="ViewBag.RoomId" class="form-select glass-input"></select>
+                                <span asp-validation-for="RoomId" class="text-danger"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-floating-group">
+                                        <label asp-for="GuestName" class="form-label"></label>
+                                        <input asp-for="GuestName" class="form-control glass-input" />
+                                        <span asp-validation-for="GuestName" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-floating-group">
+                                        <label asp-for="GuestEmail" class="form-label"></label>
+                                        <input asp-for="GuestEmail" class="form-control glass-input" />
+                                        <span asp-validation-for="GuestEmail" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-floating-group">
+                                        <label asp-for="CheckInDate" class="form-label"></label>
+                                        <input asp-for="CheckInDate" class="form-control glass-input" type="date" />
+                                        <span asp-validation-for="CheckInDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-floating-group">
+                                        <label asp-for="CheckOutDate" class="form-label"></label>
+                                        <input asp-for="CheckOutDate" class="form-control glass-input" type="date" />
+                                        <span asp-validation-for="CheckOutDate" class="text-danger"></span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-floating-group mb-3">
+                                <label asp-for="NumberOfGuests" class="form-label"></label>
+                                <input asp-for="NumberOfGuests" class="form-control glass-input" min="1" />
+                                <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-floating-group mb-3">
+                                <label asp-for="Notes" class="form-label"></label>
+                                <textarea asp-for="Notes" class="form-control glass-input" rows="3"></textarea>
+                                <span asp-validation-for="Notes" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-luxury">
+                                    <i class="fas fa-save me-1"></i> Save Changes
+                                </button>
+                                <a asp-action="Index" class="btn btn-glass ms-2">
+                                    <i class="fas fa-arrow-left me-1"></i> Back to List
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

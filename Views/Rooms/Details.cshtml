@@ -1,0 +1,96 @@
+@model adam_project.Models.Room
+@{
+    ViewData["Title"] = "Room Details";
+}
+
+<section class="page-hero">
+    <div class="container">
+        <h1 class="page-hero-title"><span class="gradient-text">@Model.Name</span></h1>
+        <p class="page-hero-subtitle">@Model.RoomType Room — €@Model.PricePerNight per night</p>
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="detail-image-container">
+                    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <img src="@Model.ImageUrl" alt="@Model.Name" class="detail-image" />
+                    }
+                    else
+                    {
+                        <div class="detail-image-placeholder">
+                            <i class="fas fa-image fa-3x"></i>
+                        </div>
+                    }
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="glass-card">
+                    <div class="glass-card-body">
+                        <div class="detail-badge mb-3">
+                            <span class="badge-type">@Model.RoomType</span>
+                            @if (Model.IsAvailable)
+                            {
+                                <span class="badge-available"><i class="fas fa-check-circle me-1"></i> Available</span>
+                            }
+                            else
+                            {
+                                <span class="badge-unavailable"><i class="fas fa-times-circle me-1"></i> Unavailable</span>
+                            }
+                        </div>
+
+                        <h2 class="detail-title">@Model.Name</h2>
+                        <p class="detail-description">@Model.Description</p>
+
+                        <div class="detail-specs">
+                            <div class="spec-item">
+                                <i class="fas fa-euro-sign"></i>
+                                <div>
+                                    <span class="spec-label">Price Per Night</span>
+                                    <span class="spec-value">€@Model.PricePerNight</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-users"></i>
+                                <div>
+                                    <span class="spec-label">Maximum Guests</span>
+                                    <span class="spec-value">@Model.MaxGuests</span>
+                                </div>
+                            </div>
+                            <div class="spec-item">
+                                <i class="fas fa-calendar-check"></i>
+                                <div>
+                                    <span class="spec-label">Bookings</span>
+                                    <span class="spec-value">@(Model.Bookings?.Count ?? 0) active</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="detail-actions mt-4">
+                            @if (Model.IsAvailable)
+                            {
+                                <a asp-controller="Bookings" asp-action="Create" class="btn btn-luxury w-100 mb-2">
+                                    <i class="fas fa-calendar-plus me-1"></i> Book This Room
+                                </a>
+                            }
+                            <div class="d-flex gap-2">
+                                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-glass flex-fill">
+                                    <i class="fas fa-edit me-1"></i> Edit
+                                </a>
+                                <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger-outline flex-fill">
+                                    <i class="fas fa-trash me-1"></i> Delete
+                                </a>
+                            </div>
+                            <a asp-action="Index" class="btn btn-glass w-100 mt-2">
+                                <i class="fas fa-arrow-left me-1"></i> Back to All Rooms
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,147 @@
+﻿@model IEnumerable<adam_project.Models.Room>
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-particles"></div>
+    <div class="container hero-content">
+        <div class="row align-items-center min-vh-100">
+            <div class="col-lg-7">
+                <div class="hero-badge animate-fade-in">
+                    <i class="fas fa-star me-1"></i> Premium Luxury Hotel
+                </div>
+                <h1 class="hero-title animate-fade-in-up">
+                    Welcome to<br/>
+                    <span class="gradient-text">Adam Xiang's</span><br/>
+                    Hotel
+                </h1>
+                <p class="hero-subtitle animate-fade-in-up delay-1">
+                    Experience unparalleled luxury in the heart of Amsterdam.
+                    Where elegance meets comfort, and every stay becomes an unforgettable journey.
+                </p>
+                <div class="hero-buttons animate-fade-in-up delay-2">
+                    <a asp-controller="Rooms" asp-action="Index" class="btn btn-luxury btn-lg me-3">
+                        <i class="fas fa-bed me-2"></i>Explore Rooms
+                    </a>
+                    <a asp-controller="Bookings" asp-action="Create" class="btn btn-luxury-outline btn-lg">
+                        <i class="fas fa-calendar-plus me-2"></i>Book Now
+                    </a>
+                </div>
+                <div class="hero-stats animate-fade-in-up delay-3">
+                    <div class="stat-item">
+                        <span class="stat-number">6</span>
+                        <span class="stat-label">Luxury Rooms</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">5★</span>
+                        <span class="stat-label">Rating</span>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-item">
+                        <span class="stat-number">24/7</span>
+                        <span class="stat-label">Service</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-5 d-none d-lg-block">
+                <div class="hero-image-container animate-fade-in delay-2">
+                    <img src="~/images/adam.png" alt="Adam Xiang" class="hero-adam-image" />
+                    <div class="hero-image-glow"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="features-section">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-concierge-bell"></i>
+                    </div>
+                    <h3>Premium Service</h3>
+                    <p>24/7 concierge service ensuring every moment of your stay is perfect.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Fine Dining</h3>
+                    <p>World-class cuisine prepared by Michelin-starred chefs, available in-room.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Spa & Wellness</h3>
+                    <p>Rejuvenate your senses in our state-of-the-art spa and wellness center.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Rooms Section -->
+<section class="featured-rooms-section">
+    <div class="container">
+        <div class="section-header text-center">
+            <span class="section-badge"><i class="fas fa-crown me-1"></i> Our Finest</span>
+            <h2 class="section-title">Featured <span class="gradient-text">Rooms</span></h2>
+            <p class="section-subtitle">Discover our handpicked selection of luxury accommodations</p>
+        </div>
+        <div class="row g-4">
+            @if (Model != null)
+            {
+                @foreach (var room in Model)
+                {
+                    <div class="col-md-4">
+                        <div class="room-card-home">
+                            <div class="room-card-image">
+                                <img src="@room.ImageUrl" alt="@room.Name" />
+                                <div class="room-card-badge">@room.RoomType</div>
+                                <div class="room-card-price">€@room.PricePerNight<span>/night</span></div>
+                            </div>
+                            <div class="room-card-body">
+                                <h3>@room.Name</h3>
+                                <p>@room.Description</p>
+                                <div class="room-card-meta">
+                                    <span><i class="fas fa-users me-1"></i> Up to @room.MaxGuests guests</span>
+                                </div>
+                                <a asp-controller="Rooms" asp-action="Details" asp-route-id="@room.Id" class="btn btn-luxury-sm">
+                                    View Details <i class="fas fa-arrow-right ms-1"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+        </div>
+        <div class="text-center mt-5">
+            <a asp-controller="Rooms" asp-action="Index" class="btn btn-luxury-outline">
+                View All Rooms <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <div class="container text-center">
+        <h2 class="cta-title">Ready for an <span class="gradient-text">Unforgettable</span> Stay?</h2>
+        <p class="cta-subtitle">Book your luxury experience today and let Adam Xiang's Hotel redefine your expectations.</p>
+        <a asp-controller="Bookings" asp-action="Create" class="btn btn-luxury btn-lg">
+            <i class="fas fa-calendar-plus me-2"></i>Book Your Stay Now
+        </a>
+    </div>
+</section>
